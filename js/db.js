@@ -43,11 +43,17 @@ export async function getCompanions() {
 }
 
 //登録するオブジェクト(ユーザー名,peerID)
+//相手を名簿に保存する。もういる相手なら、名前を更新する
 export async function addCompanion(name, peerId) {
   const db = await companionDB;
-  if (peerId) {
-    return db.add("companion", { name, peerId }); //returnしなくてもよいがawaitにするかのどっちかならとりあえず返し得？
+  if (!peerId) return;
+
+  const saved = await db.getFromIndex("companion", "peerId", peerId);
+  if (saved) {
+    saved.name = name;
+    return db.put("companion", saved);
   }
+  return db.add("companion", { name, peerId });
 }
 //最終チャット日時を更新する関数
 export async function addTime(peerid) {

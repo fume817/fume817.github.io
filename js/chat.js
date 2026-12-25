@@ -9,6 +9,7 @@ let onConnected = null;
 export function setOnConnected(func) {
     onConnected = func;
 }
+
 let onMessage = null;
 
 //文字が届いたときにしてほしい処理を受け取る
@@ -21,6 +22,18 @@ export function sendMessage(text) {
     if (!conn?.open) return false;
     conn.send({ type: "text", content: text });
     return true;
+}
+
+let onName = null;
+
+//相手の名前が届いたときにしてほしい処理を受け取る
+export function setOnName(func) {
+    onName = func;
+}
+
+//自分の名前を送る
+export function sendName(name) {
+    conn.send({ type: "name", content: name });
 }
 
 //つながった相手との接続を準備する
@@ -38,7 +51,10 @@ function setConnection(newConn) {
 
     newConn.on("data", (data) => {
         if (data?.type === "text" && typeof data.content === "string") {
-            onMessage(data.content);
+            onMessage(data.content, newConn.peer);
+        }
+        if (data?.type === "name" && typeof data.content === "string") {
+            onName(data.content, newConn.peer);
         }
     });
 }
