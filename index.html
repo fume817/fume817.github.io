@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="jp">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome</title>
+    <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js" defer></script>
+    <script type="module" src="js/gate.js"></script>
+    <style>
+        .step-container {
+            display: none;
+        }
+
+        .step-container.active {
+            display: block;
+        }
+
+        .alert {
+            display: none;
+        }
+
+        .alert.active {
+            display: block;
+        }
+
+        .lock {
+            display: none;
+        }
+
+        .lock.active {
+            display: block;
+        }
+
+        .register-container {
+            display: none;
+        }
+
+        .register-container.active {
+            display: block;
+        }
+    </style>
+</head>
+
+
+<!--初回アクセス時と２回目以降で表示の切り替え
+    登録時にほかのpeerIDがサーバーに存在しないかの確認
+    2回目以降もアクセス時にユーザー名とIDの表示
+    チャット開始ボタン押したときDBに登録の処理-->
+
+<body>
+    <div id="firstTime">
+        <div id="register" class="register-container">
+            <div id="step-0" class="step-container active">
+                <p class="message">ようこそ！</p>
+                <button type="button" id="entry" class="nextBtn">始める</button>
+            </div>
+            <div id="step-1" class="step-container">
+                <p class="message">ユーザー名を登録してください</p>
+                <input type="text" id="username" placeholder="ユーザー名を入力">
+                <button type="button" class="buckBtn">戻る</button>
+                <button type="button" id="nextButtonName">次へ</button>
+            </div>
+            <div id="step-2" class="step-container">
+                <p class="message">パスワードを登録してください</p>
+                <input type="password" id="password" maxlength="6" inputmode="numeric" pattern="[0-9]*"
+                    placeholder="パスワードを入力">
+                <p id="showPassword">目の画像？</p>
+                <button type="button" class="buckBtn">戻る</button>
+                <button type="button" id="nextButtonPassword">次へ</button>
+            </div>
+            <div id="step-3" class="step-container">
+                <p class="message">入力に誤りはないですか？</p>
+                <p class="message">ユーザー名：<span id="usernameDisplay"></span></p>
+                <p class="message">パスワード：<span id="passwordDisplay"></span></p>
+                <p id="show">目の画像？</p>
+                <button type="button" class="buckBtn">戻る</button>
+                <button type="button" id="confirmButton">登録</button>
+            </div>
+            <div id="step-4" class="step-container">
+                <button type="button" id="startChatButton">チャット開始</button>
+            </div>
+            <div>
+                <p id="alert" class="alert">ここに警告文</p>
+            </div>
+        </div>
+        <div id="errorMessage" class="register-container">
+            <p id="errorText" class="error">このブラウザでは使えないようです</p>
+        </div>
+    </div>
+    <div id="lockScreen" class="lock">
+        <p>パスワードを入力してください</p>
+        <input type="password" id="lockPin" maxlength="6" inputmode="numeric">
+        <button type="button" id="unlockButton">開く</button>
+        <p id="lockAlert" class="alert">パスワードが違います</p>
+    </div>
+</body>
+
+</html>
