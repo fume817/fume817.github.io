@@ -5,86 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>chat</title>
-    <style>
-        /* 最低限のレイアウト（左：会話履歴、右：チャット領域） */
-        body {
-            margin: 0;
-        }
-
-        #chat-box {
-            display: flex;
-            height: 100vh;
-        }
-
-        #sidebar {
-            width: 280px;
-            border-right: 1px solid #ccc;
-            overflow-y: auto;
-        }
-
-        #main {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* 右の3つの状態は、active のついたものだけ表示する */
-        .state {
-            display: none;
-        }
-
-        .state.active {
-            display: block;
-        }
-
-        #chat-container.active {
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-            min-height: 0;
-        }
-
-        #chat-messages {
-            flex: 1;
-            overflow-y: auto;
-        }
-
-        #chat-send {
-            display: flex;
-        }
-
-        #message-input {
-            flex: 1;
-        }
-
-        /* スマホ：1ペイン表示。body に show-main が付いていれば右、なければ左を出す */
-        #back-button {
-            display: none;
-        }
-
-        @media (max-width: 600px) {
-            #sidebar {
-                width: 100%;
-                border-right: none;
-            }
-
-            #main {
-                display: none;
-            }
-
-            body.show-main #sidebar {
-                display: none;
-            }
-
-            body.show-main #main {
-                display: flex;
-            }
-
-            #back-button {
-                display: block;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="css/chat.css">
 </head>
 
 <body>
@@ -158,6 +79,7 @@
     <div id="error">
         <p></p>
     </div>
+    <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
     <script type="module" src="js/main.js"></script>
 </body>
 
