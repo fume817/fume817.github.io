@@ -35,6 +35,13 @@ const companionDB = openDB("companionDB", 1, {
   },
 });
 
+//相手の一覧を、最終会話日時が新しい順に取得する
+export async function getCompanions() {
+  const db = await companionDB;
+  const list = await db.getAll("companion");
+  return list.sort((a, b) => (b.lastChatAT ?? 0) - (a.lastChatAT ?? 0));
+}
+
 //登録するオブジェクト(ユーザー名,peerID)
 export async function addCompanion(name, peerId) {
   const db = await companionDB;
